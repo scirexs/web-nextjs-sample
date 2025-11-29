@@ -19,6 +19,8 @@ export default function WeatherDisplay() {
 
   const rotate = {
     transform: `rotate(${weather.windDirection}deg)`,
+    minWidth: "18",
+    minHeight: "18",
   };
 
   return (
@@ -28,27 +30,29 @@ export default function WeatherDisplay() {
       </h2>
 
       <div className="flex justify-around">
-        <div className="flex items-center space-x-4">
-          <Image
-            src={`https://openweathermap.org/img/wn/${weather.icon}@2x.png`}
-            alt={weather.description}
-            className="w-16 h-16"
-            width={64}
-            height={64}
-          />
+        <div className="flex flex-wrap justify-center items-center gap-x-4">
           <div>
-            <div className="text-3xl font-bold">
-              {weather.temperature}°C
-            </div>
+            <Image
+              src={`https://openweathermap.org/img/wn/${weather.icon}@2x.png`}
+              alt={weather.description}
+              className="w-16 h-16 min-w-16 min-h-16"
+              width={64}
+              height={64}
+            />
+          </div>
+          <div>
             <div className="capitalize">
               {weather.description}
+            </div>
+            <div className="text-3xl font-bold">
+              {weather.temperature}°C
             </div>
           </div>
         </div>
 
-        <div className="border"></div>
+        <div className="mx-2 border"></div>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-1 sm:gap-4">
           <div className="text-center">
             <div className="">降水量</div>
             <div className="text-lg font-semibold">{weather.precipitation} mm/h</div>
